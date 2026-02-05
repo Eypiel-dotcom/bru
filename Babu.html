@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Bru 💖</title>
+
+<style>
+/* ===== GLOBAL STYLE ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #94f8ff,#312263);
+  text-align: center;
+  overflow: hidden;
+}
+
+/* ===== MAIN CARD ===== */
+.card {
+  background: Transparent #6e353f;
+  padding: 40px 70px;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+  z-index: 2;
+}
+
+h1 {
+  font-size: 2.4rem;
+  color: ##fbe0ff;
+  margin-bottom: 25px;
+}
+
+/* ===== BUTTONS ===== */
+button {
+  padding: 12px 35px;
+  border: none;
+  border-radius: 30px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  margin: 10px;
+  transition: 0.2s ease;
+}
+
+#yesBtn {
+  background: #ff4d6d;
+  color: white;
+}
+
+#yesBtn:hover {
+  transform: scale(1.05);
+}
+
+#noBtn {
+  background: #adb5bd;
+  color: black;
+  position: absolute;
+}
+
+/* ===== GIF STYLE ===== */
+.gif-box {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+  transition: transform 0.8s ease, opacity 0.4s ease;
+  z-index: 10;
+}
+
+.gif-box img {
+  width: 320px;
+  max-width: 80vw;
+  border-radius: 20px;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+}
+
+.show-gif {
+  transform: translate(-50%, -50%) scale(1.6);
+  opacity: 1;
+}
+
+/* ===== PAGE FADE EFFECT ===== */
+.fade-out {
+  animation: fadeOut 0.6s forwards;
+}
+
+@keyframes fadeOut {
+  to { opacity: 0; transform: scale(0.95); }
+}
+</style>
+</head>
+<body>
+
+<div id="page1" class="card">
+  <h1>Will you be my Valentine? 💘</h1>
+  <button id="yesBtn">Yes ❤︎⁠</button>
+  <button id="noBtn">No 🙈</button>
+</div>
+
+<div id="page2" class="card" style="display:none;">
+  <h1>Do you love me? 🥺❤️</h1>
+  <button id="yesLove">Yes ❤︎⁠</button>
+</div>
+
+<!-- 🤯 Mindblown GIF -->
+<div id="gif" class="gif-box">
+  <!-- You can change this GIF -->
+  <img src="Yey.gif" alt="Mindblown GIF">
+</div>
+
+<script>
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const yesLove = document.getElementById("yesLove");
+const gif = document.getElementById("gif");
+const page1 = document.getElementById("page1");
+const page2 = document.getElementById("page2");
+
+// YES on first page → show GIF then next page
+yesBtn.addEventListener("click", () => {
+  gif.classList.add("show-gif");
+
+  setTimeout(() => {
+    gif.classList.remove("show-gif");
+    page1.classList.add("fade-out");
+
+    setTimeout(() => {
+      page1.style.display = "none";
+      page2.style.display = "block";
+    }, 600);
+  }, 1500);
+});
+
+// YES on second page → show GIF again
+yesLove.addEventListener("click", () => {
+  gif.classList.add("show-gif");
+});
+
+// NO button moves randomly
+function moveNoButton() {
+  const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+  const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+}
+
+noBtn.addEventListener("mouseover", moveNoButton);
+noBtn.addEventListener("click", moveNoButton);
+</script>
+
+</body>
+</html>
